@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Govt I.T.I College Triveniganj, Supaul, Bihar</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* base */
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif}
+        :root{
+            --primary-color:#003366;
+            --secondary-color:#cc0000;
+            --accent-color:#ffcc00;
+            --light-color:#f5f5f5;
+            --dark-color:#333;
+        }
+        body{line-height:1.6;color:var(--dark-color);background-color:var(--light-color);overflow-x:hidden;}
+        .container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+
+        /* header */
+        header{background-color:var(--primary-color);color:white;padding:10px 0;box-shadow:0 2px 10px rgba(0,0,0,.2);position:sticky;top:0;z-index:1000;animation:slideDown .5s ease}
+        @keyframes slideDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+        .top-header{display:flex;justify-content:space-between;align-items:center;padding:10px 0;position:relative}
+        .logo-section{display:flex;align-items:center}
+        .logo{width:80px;height:80px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:15px;font-weight:bold;color:var(--primary-color);text-align:center;padding:5px;overflow:hidden;box-shadow:0 0 10px rgba(0,0,0,.2);animation:pulse 2s infinite}
+        @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+        .logo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+        .college-name h1{font-size:20px;margin-bottom:4px}
+        .college-name p{font-size:13px;opacity:.9}
+        .header-actions{display:flex;gap:12px;align-items:center}
+        .btn{padding:8px 14px;border:none;border-radius:4px;cursor:pointer;font-weight:600;transition:all .25s;display:flex;align-items:center;gap:8px;background:transparent;color:inherit}
+        .btn-primary{background:var(--secondary-color);color:white}
+        .btn-secondary{background:transparent;border:1px solid white;color:white}
+        .btn-google{background:white;color:#333;border:1px solid #ddd}
+        .btn:hover{transform:translateY(-3px);opacity:.95}
+        .mobile-menu-btn{display:none;background:none;border:none;color:white;font-size:22px;cursor:pointer}
+
+        /* search */
+        .search-wrap{position:relative}
+        .search-input{display:none;position:absolute;right:0;top:40px;padding:8px 10px;border-radius:4px;border:1px solid #ddd;width:260px;background:white;color:#333;z-index:1200}
+        .search-input.active{Display:block}
+        .search-results{position:absolute;right:0;top:80px;background:white;width:320px;max-height:300px;overflow:auto;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.15);z-index:1200;padding:10px;display:none}
+        .search-results.active{display:block}
+
+        /* nav */
+        nav{background-color:var(--secondary-color);padding:0}
+        .nav-menu{display:flex;list-style:none}
+        .nav-menu a{color:white;text-decoration:none;padding:15px 20px;display:block;font-weight:500;position:relative}
+        .nav-menu a i{margin-left:6px} /* show chevrons */
+        .dropdown-menu{display:none;position:absolute;background:white;min-width:200px;box-shadow:0 8px 16px rgba(0,0,0,.1);z-index:100;border-radius:0 0 5px 5px;overflow:hidden}
+        .dropdown:hover .dropdown-menu{display:block}
+        @media(max-width:768px){.nav-menu{display:none;flex-direction:column;width:100%}.nav-menu.active{display:flex}.mobile-menu-btn{display:block;position:absolute;top:10px;right:20px}}
+
+        /* hero */
+        .hero{background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600"><rect width="100%" height="100%" fill="%23003366"/><text x="50%" y="50%" fill="%23ffffff" font-size="36" font-family="Verdana" text-anchor="middle">Govt I.T.I College Triveniganj - Lab & Campus</text></svg>');background-size:cover;background-position:center;color:white;padding:100px 0;text-align:center;position:relative;overflow:hidden}
+        .hero-content{position:relative;z-index:1}
+        .hero h2{font-size:36px;margin-bottom:12px}
+        .hero p{font-size:16px;max-width:700px;margin:0 auto 18px}
+
+        /* carousel slider (4-photo side-by-side view) */
+        .carousel-wrap{padding:30px 0;background:white}
+        .carousel{overflow:hidden;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.08);background:#fff}
+        .carousel-track{display:flex;transition:transform .6s ease}
+        .carousel-slide{min-width:25%; /* 4 slides visible */ padding:6px}
+        .carousel-slide img{width:100%;height:180px;object-fit:cover;border-radius:6px;display:block}
+        .carousel-controls{display:flex;justify-content:center;gap:10px;margin-top:12px}
+        .small-btn{padding:8px 12px;border-radius:6px;border:1px solid #ddd;background:white;cursor:pointer}
+
+        /* sections */
+        .section-title{text-align:center;margin-bottom:20px;padding:10px 0;color:var(--primary-color);position:relative}
+        .highlight-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+        .card{background:var(--light-color);border-radius:8px;padding:0;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.08);transition:all .3s;opacity:0;transform:translateY(20px)}
+        .card.animate{animation:fadeInUp .5s ease forwards}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+        .courses{padding:40px 0;background:white}
+        .course-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+        .syllabus-thumb{width:100%;max-width:180px;height:120px;object-fit:cover;border-radius:6px;border:1px solid #eee}
+
+        /* news & notices */
+        .news{padding:40px 0;background:var(--light-color)}
+        .news-container{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+        .sidebar{background:white;padding:20px;border-radius:8px;box-shadow:0 5px 15px rgba(0,0,0,.05)}
+        .notice-list{list-style:none;margin-top:10px}
+        .notice-item{padding:8px;border-bottom:1px solid #eee}
+
+        /* footer */
+        footer{background:var(--primary-color);color:white;padding:40px 0}
+        .footer-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-bottom:20px}
+        .location-map{background:rgba(255,255,255,.06);padding:12px;border-radius:8px}
+
+        /* modal */
+        .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;align-items:center;justify-content:center;padding:20px}
+        .modal.active{display:flex}
+        .modal-content{background:white;padding:20px;border-radius:8px;width:100%;max-width:720px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.3);max-height:90vh;overflow:auto}
+        .close-modal{position:absolute;right:12px;top:8px;font-size:22px;cursor:pointer;color:var(--dark-color)}
+
+        /* trade-option */
+        .trade-selection{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+        .trade-option{background:var(--light-color);border:1px solid #ddd;border-radius:8px;padding:10px;text-align:center;cursor:pointer}
+        .trade-option.selected{background:var(--secondary-color);color:white;border-color:var(--secondary-color)}
+
+        @media(max-width:992px){.news-container,.about-content{grid-template-columns:1fr}}
+        @media(max-width:768px){
+            .hero{padding:40px 0}
+            .hero h2{font-size:22px}
+            .hero p{font-size:14px}
+            .logo{width:60px;height:60px}
+            .carousel-slide img{height:140px}
+            .modal-content{max-width:95%}
+        }
+        @media(min-width:1200px){
+            .hero h2{font-size:42px}
+        }
+
+        /* small helpers */
+        .muted{color:#666;font-size:14px}
+        .center{text-align:center}
+        a{color:var(--secondary-color)}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="top-header">
+                <div class="logo-section">
+                    <div class="logo" id="siteLogo">
+                        <img id="logoImg" src="https://pbs.twimg.com/media/GgmcjVBbUAALRgR.jpg" alt="Govt I.T.I College Triveniganj Logo">
+                    </div>
+                    <div class="college-name">
+                        <h1 id="collegeTitle">Govt I.T.I College Triveniganj</h1>
+                        <p id="collegeTag">Supaul, Bihar - An Institute of Excellence</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <div class="search-wrap">
+                        <button class="btn btn-secondary" id="searchToggle" title="Search"><i class="fas fa-search"></i></button>
+                        <input id="searchInput" class="search-input" placeholder="Search courses, notices, news..." />
+                        <div id="searchResults" class="search-results"></div>
+                    </div>
+                    <!-- Student login removed as requested -->
+                    <button class="btn btn-secondary" id="facultyLoginBtn"><i class="fas fa-chalkboard-teacher"></i> Faculty</button>
+                    <button class="btn btn-secondary" id="devProfileBtn" title="Developer / Admin"><i class="fas fa-tools"></i> Dev</button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <nav>
+            <div class="container">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#">Home</a></li>
+                    <li class="dropdown"><a href="#">About Us <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#history">History</a></li>
+                            <li><a href="#vision-mission">Vision & Mission</a></li>
+                            <li><a href="#principal">Principal's Message</a></li>
+                            <li><a href="#administration">Administration</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown"><a href="#">Academics <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#courses">Courses</a></li>
+                            <li><a href="#syllabus">Syllabus</a></li>
+                            <li><a href="#admission">Admission</a></li>
+                            <li><a href="#calendar">Academic Calendar</a></li>
+                            <li><a href="#examination">Examination</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#faculties">Faculties</a></li>
+                    <li><a href="#placement">Placement</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="heroSection">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Empowering Youth Through Technical Education</h2>
+                <p>Govt I.T.I College Triveniganj is committed to providing quality technical education and skill development to create industry-ready professionals.</p>
+                <button class="btn btn-primary" id="applyNowBtn">Apply Now</button>
+                <button class="btn btn-secondary" id="learnMoreBtn">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carousel (4 visible slides, auto-scroll and manual controls) -->
+    <section class="carousel-wrap">
+        <div class="container">
+            <h2 class="section-title">Gallery - Campus & Labs</h2>
+            <div class="carousel" id="carousel">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- slides will be rendered by JS from storage.galleryImages -->
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button class="small-btn" id="prevBtn"><i class="fas fa-angle-left"></i> Prev</button>
+                <button class="small-btn" id="pauseBtn"><i class="fas fa-pause"></i></button>
+                <button class="small-btn" id="nextBtn">Next <i class="fas fa-angle-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="history">
+        <div class="container">
+            <h2 class="section-title">About Our Institute</h2>
+            <div class="about-content" style="display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;">
+                <div class="about-text">
+                    <h2>Govt I.T.I College Triveniganj</h2>
+                    <p><strong>Name:</strong> Industrial Training Institute (ITI) Triveniganj, Supaul</p>
+                    <p><strong>Type:</strong> Government ITI, situated in rural area</p>
+                    <p><strong>Establishment Date:</strong> May 24, 2017</p>
+                    <p><strong>Address:</strong> Vill-Jagur, Block-Triven, Triveniganj, Supaul, Bihar, PIN Code 852139</p>
+                    <p><strong>Contact Phone:</strong> 6202472771 / 9472495382</p>
+                    <p><strong>Email:</strong> goviti17@gmail.com</p>
+                    <p>Govt I.T.I College Triveniganj is a premier technical institute dedicated to providing quality skill development and vocational training to the youth of Supaul and surrounding regions. Established in 2017, our institute has been instrumental in shaping the careers of hundreds of students.</p>
+                </div>
+                <div class="about-image">
+                    <img id="aboutCampusImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%23e9f2fb'/><text x='50%' y='45%' fill='%23003366' font-family='Verdana' font-size='28' text-anchor='middle'>ITI Triveniganj - Campus View</text><text x='50%' y='60%' fill='%23003366' font-family='Verdana' font-size='18' text-anchor='middle'>Lab & Workshop</text></svg>" alt="Govt I.T.I College Triveniganj Campus" style="width:100%;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.08)">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <h2 class="section-title">Our Courses</h2>
+            <div class="course-list" id="courseList">
+                <!-- course-item template, JS will populate to allow dynamic syllabus links -->
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Notices -->
+    <section class="news" id="newsSection">
+        <div class="container">
+            <h2 class="section-title">Latest News & Announcements</h2>
+            <div class="news-container">
+                <div class="news-main" id="newsMain">
+                    <!-- news items populated by JS (includes notices uploaded by faculty) -->
+                </div>
+                <div class="sidebar">
+                    <h3>Quick Links</h3>
+                    <ul class="quick-links" id="quickLinksStatic">
+                        <li><a href="#"><i class="fas fa-download"></i> Download Prospectus</a></li>
+                        <li><a href="#"><i class="fas fa-calendar-check"></i> Academic Calendar</a></li>
+                        <li><a href="#"><i class="fas fa-file-alt"></i> Examination Schedule</a></li>
+                        <li><a href="#"><i class="fas fa-clipboard-list"></i> Admission Form</a></li>
+                        <li><a href="#"><i class="fas fa-hand-holding-usd"></i> Scholarship Details</a></li>
+                        <li><a href="#"><i class="fas fa-newspaper"></i> Tender Notices</a></li>
+                    </ul>
+
+                    <h3 style="margin-top:18px">Notices</h3>
+                    <ul class="notice-list" id="noticeList">
+                        <!-- notices appended here -->
+                    </ul>
+
+                    <h3 style="margin-top:18px">Syllabus (Uploaded)</h3>
+                    <ul id="syllabusList" style="list-style:none;padding-left:0;margin-top:8px"></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info" style="list-style:none;padding-left:0">
+                        <li style="margin-bottom:10px"><i class="fas fa-map-marker-alt"></i> Vill-Jagur, Block-Triven, Triveniganj, Supaul, Bihar, PIN Code 852139</li>
+                        <li style="margin-bottom:10px"><i class="fas fa-phone"></i> 6202472771 / 9472495382</li>
+                        <li style="margin-bottom:10px"><i class="fas fa-envelope"></i> goviti17@gmail.com</li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="quick-links" style="list-style:none;padding-left:0">
+                        <li><a href="#" style="color:white">Home</a></li>
+                        <li><a href="#history" style="color:white">About Us</a></li>
+                        <li><a href="#courses" style="color:white">Courses</a></li>
+                        <li><a href="#admission" style="color:white">Admission</a></li>
+                        <li><a href="#placement" style="color:white">Placement</a></li>
+                        <li><a href="#contact" style="color:white">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Important Links</h3>
+                    <ul class="quick-links" style="list-style:none;padding-left:0">
+                        <li><a href="#" style="color:white">Bihar Skill Development Mission</a></li>
+                        <li><a href="#" style="color:white">NCVT MIS Portal</a></li>
+                        <li><a href="#" style="color:white">Directorate General of Training</a></li>
+                        <li><a href="#" style="color:white">National Council for Vocational Training</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Location</h3>
+                    <div class="location-map">
+                        <p><strong>Address:</strong> 4RXX+26G, Jagur, Rd, Patharagour Dhoe, Bihar</p>
+                        <div style="display:flex;gap:8px;margin-top:10px">
+                            <button class="location-btn btn-secondary">Directions</button>
+                            <button class="location-btn btn-secondary">Reviews</button>
+                            <button class="location-btn btn-secondary">Save</button>
+                            <button class="location-btn btn-secondary">Share</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright" style="text-align:center;color:rgba(255,255,255,.9)">
+                <p>&copy; 2023 Govt I.T.I College Triveniganj, Supaul, Bihar. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Faculty Login Modal -->
+    <div class="modal" id="facultyLoginModal">
+        <div class="modal-content">
+            <span class="close-modal" data-target="facultyLoginModal">&times;</span>
+            <h2>Faculty Login</h2>
+            <form id="facultyLoginForm">
+                <div class="form-group">
+                    <label for="facultyUsername">Employee ID</label>
+                    <input type="text" id="facultyUsername" placeholder="Enter Employee ID (get from Dev panel)" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd">
+                </div>
+                <div style="margin-top:8px" id="facultyLookupInfo" class="muted">Enter Employee ID to auto-fill profile (trade/photo).</div>
+                <div class="form-group" style="margin-top:8px">
+                    <label for="facultyPassword">Password</label>
+                    <input type="password" id="facultyPassword" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd">
+                </div>
+
+                <div style="display:flex;gap:8px;align-items:center;margin-top:12px">
+                    <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px">Login</button>
+                </div>
+            </form>
+            <p style="margin-top:10px" class="muted">NOTE: Faculty IDs and passwords are created in Developer panel. If you don't have credentials, ask admin to generate.</p>
+            <p id="facultyLoginError" style="color:red;display:none;margin-top:8px"></p>
+        </div>
+    </div>
+
+    <!-- Create Faculty Profile Modal -->
+    <div class="modal" id="createFacultyModal">
+        <div class="modal-content">
+            <span class="close-modal" data-target="createFacultyModal">&times;</span>
+            <h2>Create Faculty Profile</h2>
+            <form id="createFacultyForm">
+                <div class="form-group">
+                    <label for="facName">Full Name</label>
+                    <input type="text" id="facName" required style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd">
+                </div>
+                <div class="form-group">
+                    <label for="facMobile">Mobile / Contact</label>
+                    <input type="text" id="facMobile" placeholder="e.g., 9693029146" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd">
+                </div>
+                <div class="form-group">
+                    <label for="facTrade">Trade</label>
+                    <select id="facTrade" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd">
+                        <option value="electrician">Electrician</option>
+                        <option value="ictsm">ICTSM</option>
+                        <option value="electronics">Electronics Mechanic</option>
+                        <option value="fitter">Fitter</option>
+                        <option value="diesel">Mechanic Diesel</option>
+                        <option value="plumber">Plumber</option>
+                        <option value="welder">Welder</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="facPhoto">Upload Photo (required for syllabus upload)</label>
+                    <input type="file" id="facPhoto" accept="image/*" style="width:100%">
+                </div>
+
+                <div style="display:flex;gap:8px;margin-top:10px">
+                    <button type="button" class="btn btn-secondary" id="generateNewFacId">Generate ID (Dev-only)</button>
+                    <input type="text" id="newFacultyId" readonly placeholder="Generated ID will appear (copy from Dev Panel preferred)" style="flex:1;padding:8px;border-radius:6px;border:1px solid #ddd">
+                </div>
+
+                <div style="display:flex;gap:8px;margin-top:12px">
+                    <button type="submit" class="btn btn-primary" style="flex:1">Create Profile</button>
+                    <button type="button" class="btn btn-secondary" id="cancelCreateFac">Cancel</button>
+                </div>
+                <p class="muted" style="margin-top:8px">Recommended: Developer should generate/approve IDs. If ID not in developer-generated list you will be prompted.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Faculty Panel (for logged-in faculty to upload syllabus & gallery images for their trade) -->
+    <div class="modal" id="facultyPanelModal">
+        <div class="modal-content">
+            <span class="close-modal" data-target="facultyPanelModal">&times;</span>
+            <h2 id="facultyPanelTitle">Faculty Panel</h2>
+
+            <div style="display:grid;gap:10px">
+                <div>
+                    <strong>Profile:</strong>
+                    <div id="facultyProfileInfo" style="margin-top:8px"></div>
+                    <div style="margin-top:8px">
+                        <button class="btn btn-secondary" id="facSetCampusFromProfile">Set Campus Photo From My Profile Photo</button>
+                        <button class="btn btn-secondary" id="facSetAboutFromProfile">Set About/Campus Image From My Photo</button>
+                    </div>
+                </div>
+
+                <hr>
+                <h3>Upload Syllabus / Details for your Trade</h3>
+                <input type="text" id="facSyllabusTitle" placeholder="Syllabus Title (e.g., Electrician - Session 2025)" style="padding:8px;border-radius:6px;border:1px solid #ddd">
+                <textarea id="facSyllabusTopics" placeholder="List syllabus topics, one per line" style="width:100%;min-height:80px;padding:8px;border-radius:6px;border:1px solid #ddd;margin-top:6px"></textarea>
+                <textarea id="facSyllabusBooks" placeholder="Recommended books/resources, one per line" style="width:100%;min-height:60px;padding:8px;border-radius:6px;border:1px solid #ddd;margin-top:6px"></textarea>
+
+                <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+                    <label class="muted">Upload type:</label>
+                    <label style="display:flex;gap:6px;align-items:center"><input type="radio" name="facUploadType" value="pdf" checked> PDF</label>
+                    <label style="display:flex;gap:6px;align-items:center"><input type="radio" name="facUploadType" value="image"> Image</label>
+                </div>
+
+                <div style="display:flex;gap:8px;margin-top:8px">
+                    <input type="file" id="facSyllabusPdf" accept=".pdf,image/*">
+                    <button class="btn btn-primary" id="facUploadSyllabusBtn">Upload</button>
+                </div>
+                <div class="muted" style="font-size:13px">Note: Faculty must have their profile photo uploaded to be allowed to upload syllabus (as requested).</div>
+
+                <hr>
+                <h3>Upload Gallery Photo (Lab / Library)</h3>
+                <input type="file" id="facUploadGalleryPhoto" accept="image/*">
+                <div style="display:flex;gap:8px;margin-top:6px">
+                    <button class="btn btn-primary" id="facUploadGalleryBtn">Upload Photo</button>
+                    <button class="btn btn-secondary" id="facRefreshGalleryBtn">Refresh Gallery</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Modal for Developer Panel -->
+    <div class="modal" id="devPasswordModal">
+        <div class="modal-content">
+            <span class="close-modal" data-target="devPasswordModal">&times;</span>
+            <h2>Developer / Admin Access</h2>
+            <p style="color:#444">Enter admin password to open Developer Panel.</p>
+            <div style="margin-top:8px">
+                <input id="devPasswordInput" type="password" placeholder="Enter password" style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd">
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px">
+                <button id="devPasswordSubmit" class="btn btn-primary">Unlock</button>
+                <button id="devPasswordCancel" class="btn btn-secondary">Cancel</button>
+            </div>
+            <p id="devPasswordError" style="color:red;margin-top:8px;display:none"></p>
+        </div>
+    </div>
+
+    <!-- Developer / Admin Modal (locked) -->
+    <div class="modal" id="devModal">
+        <div class="modal-content">
+            <span class="close-modal" data-target="devModal">&times;</span>
+            <h2>Developer / Admin Panel</h2>
+
+            <h3 style="margin-top:6px">Site Identity</h3>
+            <div style="display:grid;gap:8px">
+                <label>Upload Logo (will replace top-left logo)</label>
+                <input type="file" id="devLogoInput" accept="image/*">
+                <label>College Title</label>
+                <input type="text" id="devCollegeTitle" placeholder="Govt I.T.I College Triveniganj" style="padding:8px;border-radius:6px;border:1px solid #ddd">
+                <label>College Tagline</label>
+                <input type="text" id="devCollegeTag" placeholder="Supaul, Bihar - An Institute of Excellence" style="padding:8px;border-radius:6px;border:1px solid #ddd">
+                <div style="display:flex;gap:8px;margin-top:6px">
+                    <button class="btn btn-primary" id="saveIdentityBtn">Save Identity</button>
+                    <button class="btn btn-secondary" id="resetIdentityBtn">Restore Defaults</button>
+                </div>
+            </div>
+
+            <hr style="margin:12px 0">
+
+            <h3>Generate Faculty IDs (Create Profile at generation time)</h3>
+            <p class="muted">Fill Sir/Faculty Name, select Trade, choose a password and optionally upload photo. Click "Generate & Create Faculty" — ID + profile will be created and saved so faculty can immediately login using ID + Password.</p>
+            <div style="display:grid;gap:8px;margin-top:6px">
+                <input type="text" id="devFacName" placeholder="Full Name (e.g., Mr. Suriya)" style="padding:8px;border-radius:6px;border:1px solid #ddd">
+                <select id="devFacTrade" style="padding:8px;border-radius:6px;border:1px solid #ddd">
+                    <option value="electrician">Electrician</option>
+                    <option value="ictsm">ICTSM</option>
+                    <option value="electronics">Electronics Mechanic</option>
+                    <option value="fitter">Fitter</option>
+                    <option value="diesel">Mechanic Diesel</option>
+                    <option value="plumber">Plumber</option>
+                    <option value="welder">Welder</option>
+                </select>
+                <input type="password" id="devFacPassword" placeholder="Set temporary password (share to faculty)" style="padding:8px;border-radius:6px;border:1px solid #ddd">
+                <input type="file" id="devFacPhoto" accept="image/*">
+                <div style="display:flex;gap:8px">
+                    <button class="btn btn-primary" id="devGenerateAndCreateFac">Generate & Create Faculty</button>
+                    <button class="btn btn-secondary" id="devGenerateFacId">Generate Faculty ID (no profile)</button>
+                    <button class="btn btn-secondary" id="devClearGeneratedIds">Clear Generated IDs</button>
+                </div>
+            </div>
+
+            <div id="devGeneratedList" style="margin-top:8px;max-height:200px;overflow:auto;background:#fafafa;padding:8px;border-radius:6px;border:1px solid #eee"></div>
+
+            <hr style="margin:12px 0">
+            <h3>Upload Syllabus (PDF) & Attach to Course</h3>
+            <input type="file" id="uploadSyllabus" accept=".pdf,image/*">
+            <div style="display:flex;gap:8px;margin-top:8px">
+                <select id="syllabusForCourse" style="padding:8px;border-radius:6px;border:1px solid #ddd">
+                    <!-- JS will fill available courses -->
+                </select>
+                <button class="btn btn-primary" id="uploadSyllabusBtn">Upload</button>
+            </div>
+
+            <hr style="margin:12px 0">
+            <h3>Post Notice</h3>
+            <input type="text" id="noticeTitle" placeholder="Short title" style="padding:8px;border-radius:6px;border:1px solid #ddd;margin-bottom:6px">
+            <textarea id="noticeBody" placeholder="Notice details..." style="width:100%;padding:8px;border-radius:6px;border:1px solid #ddd;min-height:80px"></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn btn-primary" id="postNoticeBtn">Post Notice</button>
+                <button class="btn btn-secondary" id="clearNoticesBtn">Clear All Notices</button>
+            </div>
+
+            <hr style="margin:12px 0">
+            <h3>Gallery Management</h3>
+            <p class="muted">Use the upload below to add the lab/library photos (you can upload the two images shared in chat from your device here).</p>
+            <input type="file" id="devUploadGalleryPhoto" accept="image/*" multiple>
+            <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn btn-primary" id="devUploadGalleryBtn">Upload Gallery Photo(s)</button>
+                <button class="btn btn-secondary" id="devClearGalleryBtn">Clear Gallery</button>
+                <button class="btn btn-secondary" id="devSetHeroFromFirst">Set Hero Image From First Gallery</button>
+            </div>
+
+            <div style="margin-top:12px">
+                <strong>Current Gallery Preview:</strong>
+                <div id="devGalleryPreview" style="display:flex;gap:8px;overflow:auto;margin-top:8px"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ---------- Utility / Local Storage Helpers ---------- */
+        const storage = {
+            get(key, fallback){ try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch(e){ return fallback } },
+            set(key, value){ localStorage.setItem(key, JSON.stringify(value)) },
+            remove(key){ localStorage.removeItem(key) }
+        };
+
+        /* ---------- Mobile Menu ---------- */
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        mobileMenuBtn.addEventListener('click', ()=> navMenu.classList.toggle('active'));
+
+        /* ---------- Search UI ---------- */
+        const searchToggle = document.getElementById('searchToggle');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        searchToggle.addEventListener('click', () => {
+            searchInput.classList.toggle('active');
+            if (searchInput.classList.contains('active')) searchInput.focus();
+            else searchResults.classList.remove('active');
+        });
+
+        function showSearchResults(items){
+            if(!items || items.length === 0){
+                searchResults.innerHTML = '<div style="color:#666;padding:8px">No results found</div>';
+            } else {
+                searchResults.innerHTML = items.map(it => `<div style="padding:8px;border-bottom:1px solid #eee;cursor:pointer" data-target="${it.target || ''}"><strong>${it.title}</strong><div style="font-size:13px;color:#666">${it.brief || ''}</div></div>`).join('');
+            }
+            searchResults.classList.add('active');
+        }
+        searchInput.addEventListener('input', (e) => {
+            const q = e.target.value.trim().toLowerCase();
+            if(!q){ searchResults.classList.remove('active'); return }
+            const results = [];
+            const courses = storage.get('courses', []);
+            courses.forEach(c => { if (c.title.toLowerCase().includes(q) || (c.desc && c.desc.toLowerCase().includes(q))) results.push({title:`Course: ${c.title}`, brief: c.desc || '', target:'#courses'}); });
+            const news = storage.get('news', []);
+            news.forEach(n => { if (n.title.toLowerCase().includes(q) || (n.body && n.body.toLowerCase().includes(q))) results.push({title:`News: ${n.title}`, brief: n.date || '', target:'#newsSection'}); });
+            const notices = storage.get('notices', []);
+            notices.forEach(nt => { if (nt.title.toLowerCase().includes(q) || (nt.body && nt.body.toLowerCase().includes(q))) results.push({title:`Notice: ${nt.title}`, brief: nt.body.substring(0,80), target:'#newsSection'}); });
+            showSearchResults(results.slice(0,20));
+        });
+        searchResults.addEventListener('click', (e) => {
+            const li = e.target.closest('[data-target]');
+            if(li && li.dataset.target){ document.querySelector(li.dataset.target)?.scrollIntoView({behavior:'smooth'}); searchResults.classList.remove('active'); searchInput.classList.remove('active'); }
+        });
+
+        /* ---------- Helpers ---------- */
+        function makeSVGDataURL(text, w=1200, h=600, bg='#f3f7fb', fg='#003366', sub='Lab / Workshop'){
+            const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><rect width='100%' height='100%' fill='${bg}'/><text x='50%' y='44%' fill='${fg}' font-family='Verdana' font-size='36' text-anchor='middle'>${text}</text><text x='50%' y='60%' fill='${fg}' font-family='Verdana' font-size='18' text-anchor='middle'>${sub}</text></svg>`;
+            return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        /* ---------- Seed defaults ---------- */
+        function seedDefaults(){
+            if(!storage.get('courses')) {
+                storage.set('courses', [
+                    {id:'electrician', title:'Electrician', desc:'Comprehensive training in electrical systems, wiring, and maintenance.'},
+                    {id:'fitter', title:'Fitter', desc:'Training in fitting, assembly, and maintenance of mechanical systems.'},
+                    {id:'welder', title:'Welder', desc:'Skill development in various welding techniques and metal fabrication.'},
+                    {id:'ictsm', title:'ICTSM', desc:'Information and Communication Technology System Maintenance.'},
+                    {id:'electronics', title:'Electronics Mechanic', desc:'Training in electronics systems, circuits, and device maintenance.'},
+                    {id:'diesel', title:'Mechanic Diesel', desc:'Specialized training in diesel engine maintenance and repair.'},
+                    {id:'plumber', title:'Plumber', desc:'Training in plumbing systems, pipe fitting, and water supply maintenance.'}
+                ]);
+            }
+            if(!storage.get('news')) {
+                storage.set('news', [
+                    {date:'June 15, 2023', title:'New Electrician Lab Inaugurated', body:'The new state-of-the-art electrician lab was inaugurated by the District Magistrate of Supaul.'},
+                    {date:'May 28, 2023', title:'Placement Drive by ABC Industries', body:'ABC Industries conducted a campus placement drive at our institute.'},
+                    {date:'April 10, 2023', title:'Workshop on Advanced Welding Techniques', body:'A 3-day workshop on advanced welding techniques was organized.'}
+                ]);
+            }
+            if(!storage.get('notices')) storage.set('notices', []);
+            if(!storage.get('syllabus')) storage.set('syllabus', []); // {courseId, name, url, type:'pdf'|'image', uploadedBy, uploadedAt}
+            if(!storage.get('syllabusDetails')) storage.set('syllabusDetails', {});
+            if(!storage.get('faculty')) storage.set('faculty', {});
+            if(!storage.get('siteIdentity')) storage.set('siteIdentity', {
+                logo: document.getElementById('logoImg').src,
+                title: document.getElementById('collegeTitle').textContent,
+                tag: document.getElementById('collegeTag').textContent
+            });
+            if(!storage.get('galleryImages')) {
+                storage.set('galleryImages', [
+                    {name:'Default Lab 1', url: makeSVGDataURL('Lab: Drill & Lathe',800,500,'#fff7ec','#003366','Workshop')},
+                    {name:'Default Computer Lab', url: makeSVGDataURL('Computer Lab',800,500,'#f3f7fb','#003366','ICT Lab')}
+                ]);
+            }
+            if(!storage.get('generatedFacultyIds')) storage.set('generatedFacultyIds', []);
+        }
+        seedDefaults();
+
+        /* ---------- Render functions ---------- */
+        function renderGallery(){
+            const track = document.getElementById('carouselTrack');
+            const gallery = storage.get('galleryImages', []);
+            const items = [...gallery, ...gallery];
+            track.innerHTML = items.map(g => `<div class="carousel-slide"><img src="${g.url}" alt="${g.name}"></div>`).join('');
+            setTimeout(()=> { setPosition(); }, 60);
+
+            const devPreview = document.getElementById('devGalleryPreview');
+            if(devPreview){
+                devPreview.innerHTML = gallery.map((g, idx) => `<div style="min-width:140px;height:80px;border-radius:6px;overflow:hidden;border:1px solid #eee;cursor:pointer" data-idx="${idx}"><img src="${g.url}" style="width:100%;height:100%;object-fit:cover"/></div>`).join('');
+                devPreview.querySelectorAll('div[data-idx]').forEach(div=>{
+                    div.addEventListener('click', ()=> {
+                        const i = parseInt(div.dataset.idx,10);
+                        setHeroFromGallery(i);
+                        alert('Selected gallery image set as Hero background.');
+                    });
+                });
+            }
+            // default hero from first
+            const galleryFirst = storage.get('galleryImages',[])[0];
+            if(galleryFirst) setHeroBackground(galleryFirst.url);
+        }
+
+        function renderCourses(){
+            const courseList = document.getElementById('courseList');
+            const courses = storage.get('courses', []);
+            const syllabus = storage.get('syllabus', []);
+            courseList.innerHTML = courses.map(c => {
+                const syllabusFor = syllabus.filter(s => s.courseId === c.id);
+                const syllabusLinks = syllabusFor.map(s => {
+                    if(s.type === 'image') return `<div style="margin-top:10px"><img src="${s.url}" class="syllabus-thumb" alt="${s.name}"><div style="font-size:13px;color:#666">${s.name} (Image by ${s.uploadedBy||'faculty'})</div></div>`;
+                    return `<div style="margin-top:10px"><a href="${s.url}" target="_blank" style="color:var(--secondary-color)"><i class="fas fa-file-pdf"></i> ${s.name}</a></div>`;
+                }).join('');
+                return `<div class="course-item" id="course-${c.id}" style="background:var(--light-color);padding:18px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.06)">
+                    <h3 style="color:var(--primary-color)">${c.title}</h3>
+                    <p style="color:#666">${c.desc}</p>
+                    ${syllabusLinks}
+                    <div style="display:flex;gap:8px;margin-top:10px">
+                        <button class="btn btn-primary learn-more-btn" data-course="${c.id}"><i class="fas fa-book"></i> Learn More</button>
+                        <button class="btn btn-secondary open-syllabus-pdf" data-course="${c.id}"><i class="fas fa-download"></i> Open PDF/Image</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderNewsAndNotices(){
+            const newsMain = document.getElementById('newsMain');
+            const news = storage.get('news', []);
+            const notices = storage.get('notices', []);
+            const all = [...news.map(n=>({type:'news',...n})), ...notices.map(n=>({type:'notice',...n}))];
+            newsMain.innerHTML = all.map(item => {
+                if(item.type === 'news') {
+                    return `<div class="news-item" style="padding:12px;background:white;border-radius:8px;margin-bottom:10px;box-shadow:0 6px 18px rgba(0,0,0,.04)">
+                        <div class="news-date" style="color:var(--secondary-color);font-weight:600">${item.date || ''}</div>
+                        <h3 style="color:var(--primary-color)">${item.title}</h3>
+                        <p style="color:#444">${item.body}</p>
+                    </div>`;
+                } else {
+                    return `<div class="news-item" style="padding:12px;background:#fffbe9;border-radius:8px;margin-bottom:10px;box-shadow:0 6px 18px rgba(0,0,0,.03)">
+                        <div style="color:var(--secondary-color);font-weight:700">Notice</div>
+                        <h3 style="color:#333">${item.title}</h3>
+                        <p style="color:#444">${item.body}</p>
+                    </div>`;
+                }
+            }).join('');
+
+            const noticeList = document.getElementById('noticeList');
+            noticeList.innerHTML = (storage.get('notices',[])||[]).map(n => `<li class="notice-item">${n.title}</li>`).join('');
+
+            const syllabusList = document.getElementById('syllabusList');
+            const syllabus = storage.get('syllabus', []);
+            syllabusList.innerHTML = syllabus.map(s => {
+                if(s.type === 'image') return `<li style="padding:6px 0"><img src="${s.url}" style="width:120px;height:80px;object-fit:cover;border-radius:6px;border:1px solid #eee"/><div style="font-size:13px;color:#333">${s.name} (${s.courseId})</div></li>`;
+                return `<li style="padding:6px 0"><a href="${s.url}" target="_blank" style="color:var(--primary-color)">${s.name} (${s.courseId})</a></li>`;
+            }).join('');
+        }
+
+        renderGallery();
+        renderCourses();
+        renderNewsAndNotices();
+
+        /* ---------- Carousel Logic ---------- */
+        let track = document.getElementById('carouselTrack');
+        let slides = Array.from(track.children);
+        let slideWidth = slides[0] ? slides[0].getBoundingClientRect().width : 0;
+        let index = 0;
+        let playing = true;
+        let autoTimer;
+        function setPosition(){ slides = Array.from(track.children); slideWidth = slides[0] ? slides[0].getBoundingClientRect().width : 0; track.style.transform = `translateX(${-index * slideWidth}px)` }
+        window.addEventListener('resize', setPosition);
+        function next(){ index++; const half = slides.length/2; if(index >= half){ track.style.transition = 'transform .6s ease'; setPosition(); setTimeout(()=>{ track.style.transition = 'none'; index = 0; setPosition(); },610); } else setPosition(); }
+        function prev(){ if(index === 0){ track.style.transition = 'none'; index = slides.length/2; setPosition(); setTimeout(()=>{ track.style.transition = 'transform .6s ease'; index = slides.length/2 - 1; setPosition(); },20); } else { index--; setPosition(); } }
+        function startAuto(){ if(autoTimer) clearInterval(autoTimer); autoTimer = setInterval(()=> { next(); }, 3000); playing = true; document.getElementById('pauseBtn').innerHTML = '<i class="fas fa-pause"></i>'; }
+        function stopAuto(){ clearInterval(autoTimer); playing = false; document.getElementById('pauseBtn').innerHTML = '<i class="fas fa-play"></i>'; }
+        document.getElementById('nextBtn').addEventListener('click', ()=> { next(); stopAuto(); });
+        document.getElementById('prevBtn').addEventListener('click', ()=> { prev(); stopAuto(); });
+        document.getElementById('pauseBtn').addEventListener('click', ()=> { playing ? stopAuto() : startAuto(); });
+        setTimeout(()=>{ setPosition(); startAuto(); },120);
+
+        /* ---------- Modals ---------- */
+        function openModal(id){ document.getElementById(id).classList.add('active'); }
+        function closeModal(id){ document.getElementById(id).classList.remove('active'); }
+        document.getElementById('facultyLoginBtn').addEventListener('click', ()=> openModal('facultyLoginModal'));
+        document.getElementById('devProfileBtn').addEventListener('click', ()=> { document.getElementById('devPasswordInput').value=''; document.getElementById('devPasswordError').style.display='none'; openModal('devPasswordModal'); });
+        document.querySelectorAll('.close-modal').forEach(btn => { btn.addEventListener('click', (e) => { const t = e.currentTarget.dataset.target; if(t) closeModal(t); else document.querySelectorAll('.modal').forEach(m=>m.classList.remove('active')); }); });
+        window.addEventListener('keydown', (e) => { if(e.key === 'Escape') document.querySelectorAll('.modal').forEach(m=>m.classList.remove('active')) });
+        document.querySelectorAll('.modal').forEach(modal => { modal.addEventListener('click', (e) => { if(e.target === modal) modal.classList.remove('active'); }); });
+
+        /* ---------- Faculty login improvements (auto lookup & strict password) ---------- */
+        const facultyUsernameInput = document.getElementById('facultyUsername');
+        const facultyLookupInfo = document.getElementById('facultyLookupInfo');
+        facultyUsernameInput.addEventListener('input', ()=> {
+            const id = facultyUsernameInput.value.trim();
+            if(!id){ facultyLookupInfo.textContent = 'Enter Employee ID to auto-fill profile (trade/photo).'; return; }
+            const faculty = storage.get('faculty', {})[id];
+            if(faculty){
+                facultyLookupInfo.innerHTML = `<div style="display:flex;gap:8px;align-items:center"><div style="width:48px;height:48px;border-radius:6px;overflow:hidden;border:1px solid #eee"><img src="${faculty.photo || 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"200\"><rect width=\"100%\" height=\"100%\" fill=\"#f3f7fb\"/><text x=\"50%\" y=\"50%\" fill=\"#003366\" font-family=\"Verdana\" font-size=\"14\" text-anchor=\"middle\">No Photo</text></svg>')}" style="width:100%;height:100%;object-fit:cover"/></div><div><strong>${faculty.name}</strong><div class="muted">${faculty.trade}</div></div></div>`;
+            } else {
+                facultyLookupInfo.textContent = 'Faculty not found. You can create profile via Create Faculty Profile or ask Developer to generate ID.';
+            }
+        });
+
+        document.getElementById('facultyLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const empId = document.getElementById('facultyUsername').value.trim();
+            const pwd = document.getElementById('facultyPassword').value.trim();
+            const facultyMap = storage.get('faculty', {});
+            const faculty = facultyMap[empId];
+            const errEl = document.getElementById('facultyLoginError');
+            if(!empId || !pwd){ errEl.textContent = 'Please provide ID and password.'; errEl.style.display='block'; return; }
+            if(faculty){
+                if(faculty.password && faculty.password === pwd){
+                    errEl.style.display='none';
+                    window._lastLoggedFacultyId = empId;
+                    document.getElementById('facultyPanelTitle').textContent = `Faculty Panel - ${faculty.name || empId} (ID: ${faculty.id})`;
+                    document.getElementById('facultyProfileInfo').innerHTML = `<div style="display:flex;gap:10px;align-items:center"><div style="width:64px;height:64px;border-radius:6px;overflow:hidden;border:1px solid #eee"><img src="${faculty.photo || 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"200\"><rect width=\"100%\" height=\"100%\" fill=\"#f3f7fb\"/><text x=\"50%\" y=\"50%\" fill=\"#003366\" font-family=\"Verdana\" font-size=\"16\" text-anchor=\"middle\">No Photo</text></svg>')}" style="width:100%;height:100%;object-fit:cover"/></div><div><div><strong>${faculty.name}</strong></div><div class="muted">${faculty.trade}</div><div class="muted">ID: ${faculty.id}</div></div></div>`;
+                    openModal('facultyPanelModal');
+                    closeModal('facultyLoginModal');
+                } else {
+                    errEl.textContent = 'Incorrect password. Contact Developer if you forgot password.';
+                    errEl.style.display='block';
+                }
+            } else {
+                errEl.textContent = 'Faculty ID not found. Please contact Developer to generate ID and create profile.';
+                errEl.style.display='block';
+            }
+        });
+
+        /* ---------- Create Faculty Profile (client fallback) ---------- */
+        document.getElementById('generateNewFacId').addEventListener('click', ()=> {
+            const id = 'FAC' + Date.now().toString().slice(-6);
+            document.getElementById('newFacultyId').value = id;
+            alert('Generated temporary Faculty ID: ' + id + '. Recommended: use Dev Panel Generate & Create to produce full profile.');
+        });
+
+        document.getElementById('createFacultyForm').addEventListener('submit', (e)=> {
+            e.preventDefault();
+            const name = document.getElementById('facName').value.trim();
+            const mobile = document.getElementById('facMobile').value.trim();
+            const trade = document.getElementById('facTrade').value;
+            let id = document.getElementById('newFacultyId').value;
+            if(!id){ alert('Generate your Faculty ID first (developer should generate).'); return; }
+            const fileInput = document.getElementById('facPhoto');
+            const faculty = storage.get('faculty', {});
+            const create = (photoDataUrl='')=>{
+                faculty[id] = {id, name, mobile, trade, photo:photoDataUrl, password:'changeme'};
+                storage.set('faculty', faculty);
+                alert('Faculty created. ID: ' + id + '. Default password: changeme (please change).');
+                closeModal('createFacultyModal');
+                renderFacultyPreview();
+            };
+            if(fileInput.files && fileInput.files[0]){
+                const reader = new FileReader();
+                reader.onload = (evt)=> create(evt.target.result);
+                reader.readAsDataURL(fileInput.files[0]);
+            } else create('');
+        });
+        document.getElementById('cancelCreateFac').addEventListener('click', ()=> closeModal('createFacultyModal'));
+
+        /* ---------- Dev / Admin (password protected) ---------- */
+        const DEV_PASSWORD = '8969288suriya';
+        const devPasswordSubmit = document.getElementById('devPasswordSubmit');
+        const devPasswordCancel = document.getElementById('devPasswordCancel');
+        devPasswordCancel.addEventListener('click', ()=> closeModal('devPasswordModal'));
+        devPasswordSubmit.addEventListener('click', ()=> {
+            const entered = document.getElementById('devPasswordInput').value || '';
+            const devErr = document.getElementById('devPasswordError');
+            if(!entered){ devErr.textContent='Password required'; devErr.style.display='block'; return; }
+            if(entered === DEV_PASSWORD){
+                devErr.style.display='none';
+                closeModal('devPasswordModal');
+                document.getElementById('syllabusForCourse').innerHTML = storage.get('courses',[]).map(c=>`<option value="${c.id}">${c.title}</option>`).join('');
+                document.getElementById('devCollegeTitle').value = storage.get('siteIdentity',{}).title || '';
+                document.getElementById('devCollegeTag').value = storage.get('siteIdentity',{}).tag || '';
+                renderGeneratedList();
+                renderGallery();
+                openModal('devModal');
+            } else { devErr.textContent='Password incorrect'; devErr.style.display='block'; }
+        });
+
+        /* Dev logo update */
+        document.getElementById('devLogoInput').addEventListener('change', (e)=> {
+            const f = e.target.files[0]; if(!f) return;
+            const r = new FileReader();
+            r.onload = (evt)=> {
+                const url = evt.target.result;
+                document.getElementById('logoImg').src = url;
+                const iden = storage.get('siteIdentity', {});
+                iden.logo = url; storage.set('siteIdentity', iden);
+                alert('Logo updated locally.');
+            };
+            r.readAsDataURL(f);
+        });
+
+        document.getElementById('saveIdentityBtn').addEventListener('click', ()=> {
+            const title = document.getElementById('devCollegeTitle').value.trim();
+            const tag = document.getElementById('devCollegeTag').value.trim();
+            document.getElementById('collegeTitle').textContent = title;
+            document.getElementById('collegeTag').textContent = tag;
+            const identity = storage.get('siteIdentity', {});
+            identity.title = title; identity.tag = tag; storage.set('siteIdentity', identity);
+            alert('Site identity updated locally.');
+        });
+        document.getElementById('resetIdentityBtn').addEventListener('click', ()=> { if(confirm('Restore defaults?')){ storage.remove('siteIdentity'); location.reload(); } });
+
+        /* ---------- Dev generated IDs & create profile ---------- */
+        document.getElementById('devGenerateFacId').addEventListener('click', ()=> {
+            const id = 'FAC' + Date.now().toString().slice(-6);
+            const list = storage.get('generatedFacultyIds', []); list.unshift(id); storage.set('generatedFacultyIds', list);
+            renderGeneratedList(); alert('Generated Faculty ID: ' + id);
+        });
+        document.getElementById('devClearGeneratedIds').addEventListener('click', ()=> {
+            if(confirm('Clear generated IDs?')){ storage.set('generatedFacultyIds', []); renderGeneratedList(); }
+        });
+
+        document.getElementById('devGenerateAndCreateFac').addEventListener('click', ()=> {
+            const name = document.getElementById('devFacName').value.trim();
+            const trade = document.getElementById('devFacTrade').value;
+            const password = document.getElementById('devFacPassword').value.trim();
+            const photoInput = document.getElementById('devFacPhoto');
+            if(!name || !password){ alert('Provide name and password'); return; }
+            const id = 'FAC' + Date.now().toString().slice(-6);
+            const proceed = (photoDataUrl='')=>{
+                const gen = storage.get('generatedFacultyIds', []); gen.unshift(id); storage.set('generatedFacultyIds', gen);
+                const faculty = storage.get('faculty', {}); faculty[id] = {id, name, mobile:'', trade, photo:photoDataUrl, password}; storage.set('faculty', faculty);
+                renderGeneratedList();
+                alert(`Faculty created.\nID: ${id}\nPassword: ${password}`);
+                document.getElementById('devFacName').value=''; document.getElementById('devFacPassword').value=''; document.getElementById('devFacPhoto').value='';
+            };
+            if(photoInput.files && photoInput.files[0]){ const r = new FileReader(); r.onload=(e)=> proceed(e.target.result); r.readAsDataURL(photoInput.files[0]); } else proceed('');
+        });
+
+        function renderGeneratedList(){
+            const list = storage.get('generatedFacultyIds', []);
+            const faculty = storage.get('faculty', {});
+            const el = document.getElementById('devGeneratedList');
+            el.innerHTML = list.map(id => {
+                const pf = faculty[id] || {};
+                const name = pf.name || '';
+                const trade = pf.trade || '';
+                return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px;border-bottom:1px solid #f0f0f0">
+                    <div style="display:flex;gap:10px;align-items:center">
+                        <div style="width:42px;height:42px;border-radius:6px;overflow:hidden;border:1px solid #eee"><img src="${pf.photo || 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"200\"><rect width=\"100%\" height=\"100%\" fill=\"#f3f7fb\"/><text x=\"50%\" y=\"50%\" fill=\"#003366\" font-family=\"Verdana\" font-size=\"14\" text-anchor=\"middle\">No Photo</text></svg>')}" style="width:100%;height:100%;object-fit:cover"/></div>
+                        <div style="font-size:13px"><div style="font-weight:700">${name || id}</div><div class="muted" style="font-size:12px">${trade || ''}</div></div>
+                    </div>
+                    <div style="display:flex;gap:6px">
+                        <button class="small-copy-btn" data-id="${id}" style="padding:6px;border-radius:6px;border:1px solid #ddd;background:white"><i class="fas fa-copy"></i></button>
+                        <button class="small-view-btn" data-id="${id}" style="padding:6px;border-radius:6px;border:1px solid #ddd;background:white"><i class="fas fa-eye"></i></button>
+                        <button class="small-del-btn" data-id="${id}" style="padding:6px;border-radius:6px;border:1px solid #eee;background:#fff;color:#900"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>`;
+            }).join('') || '<div class="muted">No generated IDs</div>';
+
+            el.querySelectorAll('.small-copy-btn').forEach(btn=>{
+                btn.addEventListener('click', ()=> {
+                    const id = btn.dataset.id; const faculty = storage.get('faculty', {})[id]; const pwd = faculty?.password || '';
+                    navigator.clipboard?.writeText(`ID:${id} PASSWORD:${pwd}`).then(()=> alert('Credentials copied to clipboard.'));
+                });
+            });
+            el.querySelectorAll('.small-view-btn').forEach(btn=>{
+                btn.addEventListener('click', ()=> {
+                    const id = btn.dataset.id; const faculty = storage.get('faculty', {})[id];
+                    alert(`ID: ${id}\nName: ${faculty?.name || ''}\nTrade: ${faculty?.trade || ''}\nPassword: ${faculty?.password || ''}`);
+                });
+            });
+            el.querySelectorAll('.small-del-btn').forEach(btn=>{
+                btn.addEventListener('click', ()=> {
+                    const id = btn.dataset.id;
+                    if(confirm('Delete generated ID and profile?')) {
+                        const gen = storage.get('generatedFacultyIds', []).filter(x=>x!==id); storage.set('generatedFacultyIds', gen);
+                        const faculty = storage.get('faculty', {}); delete faculty[id]; storage.set('faculty', faculty);
+                        renderGeneratedList(); alert('Deleted ' + id);
+                    }
+                });
+            });
+        }
+
+        /* ---------- Syllabus upload from Dev ---------- */
+        document.getElementById('uploadSyllabusBtn').addEventListener('click', ()=> {
+            const f = document.getElementById('uploadSyllabus').files[0];
+            const courseId = document.getElementById('syllabusForCourse').value;
+            if(!f){ alert('Choose a file first'); return; }
+            const reader = new FileReader();
+            reader.onload = (evt)=> {
+                const url = evt.target.result;
+                const ext = f.name.split('.').pop().toLowerCase();
+                const type = ext === 'pdf' ? 'pdf' : 'image';
+                const syllabus = storage.get('syllabus', []);
+                syllabus.push({courseId, name:f.name, url, type, uploadedBy:'Developer', uploadedAt:new Date().toISOString()});
+                storage.set('syllabus', syllabus);
+                renderCourses(); renderNewsAndNotices(); alert('Uploaded.');
+            };
+            reader.readAsDataURL(f);
+        });
+
+        /* ---------- Notices ---------- */
+        document.getElementById('postNoticeBtn').addEventListener('click', ()=> {
+            const title = document.getElementById('noticeTitle').value.trim();
+            const body = document.getElementById('noticeBody').value.trim();
+            if(!title || !body){ alert('Provide title and notice body'); return; }
+            const notices = storage.get('notices', []); notices.unshift({title, body, postedAt:new Date().toISOString()}); storage.set('notices', notices); renderNewsAndNotices();
+            document.getElementById('noticeTitle').value=''; document.getElementById('noticeBody').value=''; alert('Notice posted (stored locally).');
+        });
+        document.getElementById('clearNoticesBtn').addEventListener('click', ()=> { if(confirm('Clear all notices?')){ storage.set('notices',[]); renderNewsAndNotices(); } });
+
+        /* ---------- Dev gallery upload ---------- */
+        document.getElementById('devUploadGalleryBtn').addEventListener('click', ()=> {
+            const files = document.getElementById('devUploadGalleryPhoto').files;
+            if(!files || files.length === 0){ alert('Choose image(s) first'); return; }
+            const promises = Array.from(files).map(f=> new Promise(res=>{ const r=new FileReader(); r.onload=(e)=>res({name:f.name,url:e.target.result}); r.readAsDataURL(f); }));
+            Promise.all(promises).then(results=>{
+                const gallery = storage.get('galleryImages',[]); storage.set('galleryImages', [...results, ...gallery]); renderGallery(); alert('Gallery uploaded.'); document.getElementById('devUploadGalleryPhoto').value='';
+            });
+        });
+        document.getElementById('devClearGalleryBtn').addEventListener('click', ()=> { if(confirm('Clear gallery?')){ storage.set('galleryImages',[]); renderGallery(); } });
+        document.getElementById('devSetHeroFromFirst').addEventListener('click', ()=> { const gallery = storage.get('galleryImages',[]); if(!gallery.length){ alert('No images'); return;} setHeroBackground(gallery[0].url); alert('Hero set.'); });
+
+        /* ---------- Faculty panel: syllabus & gallery upload (with photo requirement) ---------- */
+        document.getElementById('facUploadSyllabusBtn').addEventListener('click', ()=> {
+            const lastFac = window._lastLoggedFacultyId;
+            if(!lastFac){ alert('Login first.'); return; }
+            const faculty = storage.get('faculty', {})[lastFac];
+            if(!faculty || !faculty.photo){ alert('Please upload your profile photo first (Create Faculty Profile or Developer-generated profile must include photo). Syllabus upload is blocked until you have a profile photo.'); return; }
+            const title = document.getElementById('facSyllabusTitle').value.trim();
+            const topicsRaw = document.getElementById('facSyllabusTopics').value.trim();
+            if(!title || !topicsRaw){ alert('Provide title and topics.'); return; }
+            const topics = topicsRaw.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+            const booksRaw = document.getElementById('facSyllabusBooks').value.trim();
+            const books = booksRaw ? booksRaw.split(/\r?\n/).map(s=>s.trim()).filter(Boolean) : [];
+            const selectedType = document.querySelector('input[name="facUploadType"]:checked').value;
+            const fileInput = document.getElementById('facSyllabusPdf');
+            if(selectedType === 'pdf'){
+                const f = fileInput.files[0];
+                if(!f){ alert('Choose a PDF file for PDF upload.'); return; }
+                const ext = f.name.split('.').pop().toLowerCase();
+                if(ext !== 'pdf'){ alert('Selected file is not a PDF.'); return; }
+                const reader = new FileReader();
+                reader.onload = (evt)=>{
+                    const url = evt.target.result;
+                    const syllabus = storage.get('syllabus',[]);
+                    syllabus.push({courseId: faculty.trade, name: f.name, url, type:'pdf', uploadedBy: faculty.name || lastFac, uploadedAt: new Date().toISOString()});
+                    storage.set('syllabus', syllabus);
+                    const details = storage.get('syllabusDetails',{}); details[faculty.trade] = {title, topics, books, pdfUrl: url}; storage.set('syllabusDetails', details);
+                    renderCourses(); renderNewsAndNotices(); alert('PDF syllabus uploaded for your trade: ' + faculty.trade);
+                    document.getElementById('facSyllabusTitle').value=''; document.getElementById('facSyllabusTopics').value=''; document.getElementById('facSyllabusBooks').value=''; document.getElementById('facSyllabusPdf').value='';
+                };
+                reader.readAsDataURL(f);
+            } else if(selectedType === 'image'){
+                const f = fileInput.files[0];
+                if(!f){ alert('Choose an image file for image upload.'); return; }
+                const reader = new FileReader();
+                reader.onload = (evt)=>{
+                    const url = evt.target.result;
+                    const syllabus = storage.get('syllabus',[]);
+                    syllabus.push({courseId: faculty.trade, name: f.name, url, type:'image', uploadedBy: faculty.name || lastFac, uploadedAt: new Date().toISOString()});
+                    storage.set('syllabus', syllabus);
+                    const details = storage.get('syllabusDetails',{}); details[faculty.trade] = {title, topics, books, imageUrl: url}; storage.set('syllabusDetails', details);
+                    renderCourses(); renderNewsAndNotices(); alert('Image saved as syllabus for your trade: ' + faculty.trade);
+                    document.getElementById('facSyllabusTitle').value=''; document.getElementById('facSyllabusTopics').value=''; document.getElementById('facSyllabusBooks').value=''; document.getElementById('facSyllabusPdf').value='';
+                };
+                reader.readAsDataURL(f);
+            } else alert('Unknown upload type.');
+        });
+
+        document.getElementById('facUploadGalleryBtn').addEventListener('click', ()=> {
+            const f = document.getElementById('facUploadGalleryPhoto').files[0];
+            if(!f){ alert('Choose an image'); return; }
+            const reader = new FileReader();
+            reader.onload = (evt)=>{
+                const url = evt.target.result; const gallery = storage.get('galleryImages',[]); gallery.unshift({name:f.name,url}); storage.set('galleryImages',gallery); renderGallery(); alert('Gallery image uploaded by faculty.'); document.getElementById('facUploadGalleryPhoto').value='';
+            };
+            reader.readAsDataURL(f);
+        });
+        document.getElementById('facRefreshGalleryBtn').addEventListener('click', ()=> renderGallery());
+
+        /* ---------- Faculty option: set campus hero from profile photo ---------- */
+        document.getElementById('facSetCampusFromProfile').addEventListener('click', ()=> {
+            const lastFac = window._lastLoggedFacultyId;
+            if(!lastFac){ alert('Login first.'); return; }
+            const faculty = storage.get('faculty', {})[lastFac];
+            if(!faculty || !faculty.photo){ alert('You do not have a profile photo. Upload it first (Create Faculty Profile or ask Dev to create with photo).'); return; }
+            setHeroBackground(faculty.photo);
+            alert('Campus/Hero image set from your profile photo.');
+        });
+        document.getElementById('facSetAboutFromProfile').addEventListener('click', ()=> {
+            const lastFac = window._lastLoggedFacultyId;
+            if(!lastFac){ alert('Login first.'); return; }
+            const faculty = storage.get('faculty', {})[lastFac];
+            if(!faculty || !faculty.photo){ alert('No profile photo.'); return; }
+            document.getElementById('aboutCampusImg').src = faculty.photo;
+            alert('About/Campus image updated from your profile photo.');
+        });
+
+        /* ---------- Learn More & Open PDF/Image handlers ---------- */
+        function buildSyllabusHTML(course){
+            const details = storage.get('syllabusDetails', {})[course.id] || null;
+            const syllabusFiles = (storage.get('syllabus', []) || []).filter(s => s.courseId === course.id);
+            const topicsHtml = details && details.topics ? details.topics.map(t => `<li>${t}</li>`).join('') : '<li>Topic list not available. Check with faculty/developer.</li>';
+            const booksHtml = details && details.books ? details.books.map(b => `<li>${b}</li>`).join('') : '<li>No book list provided.</li>';
+            const pdfListHtml = syllabusFiles.length ? syllabusFiles.map(f => {
+                if(f.type === 'image') return `<li><img src="${f.url}" style="max-width:320px;height:auto;border-radius:6px"/><div style="font-size:13px">${f.name} (image)</div></li>`;
+                return `<li><a href="${f.url}" target="_blank"><i class="fas fa-file-pdf"></i> ${f.name}</a></li>`;
+            }).join('') : '<li>No syllabus uploaded.</li>';
+            return `
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Syllabus - ${course.title}</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>body{font-family:Arial,Helvetica,sans-serif;padding:18px;color:#222}header{background:#003366;color:white;padding:12px;border-radius:6px}h1{margin:0}ul{margin-left:18px}.box{background:#fff;padding:12px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.05);margin-bottom:12px}.btn{display:inline-block;padding:8px 12px;border-radius:6px;background:#cc0000;color:white;text-decoration:none}</style></head>
+<body>
+<header><h1>${course.title} - Syllabus</h1><div class="muted">${course.desc || ''}</div></header>
+<div class="content">
+  <div class="box"><h3>Topics / Modules</h3><ul>${topicsHtml}</ul></div>
+  <div class="box"><h3>Theory / Reference</h3><ul>${booksHtml}</ul></div>
+  <div class="box"><h3>Attached Files</h3><ul>${pdfListHtml}</ul></div>
+  <div class="center"><a class="btn" href="#" onclick="window.close()">Close</a></div>
+</div></body></html>`;
+        }
+
+        document.getElementById('courseList').addEventListener('click', (e)=> {
+            const lm = e.target.closest('.learn-more-btn');
+            if(lm){
+                const courseId = lm.dataset.course;
+                const courses = storage.get('courses', []);
+                const course = courses.find(c=>c.id === courseId);
+                if(!course){ alert('Course not found'); return; }
+                const html = buildSyllabusHTML(course);
+                const blob = new Blob([html], {type: 'text/html'});
+                const url = URL.createObjectURL(blob);
+                window.open(url, '_blank');
+                return;
+            }
+            const pdfBtn = e.target.closest('.open-syllabus-pdf');
+            if(pdfBtn){
+                const courseId = pdfBtn.dataset.course;
+                const syllabus = (storage.get('syllabus', []) || []).filter(s => s.courseId === courseId);
+                if(syllabus.length){ window.open(syllabus[0].url, '_blank'); }
+                else alert('No PDF/Image uploaded for this course yet.');
+            }
+        });
+
+        /* ---------- Hero background helpers ---------- */
+        function setHeroBackground(url){
+            const hero = document.getElementById('heroSection');
+            if(!hero) return;
+            hero.style.backgroundImage = `linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)), url('${url}')`;
+            hero.style.backgroundSize = 'cover';
+            hero.style.backgroundPosition = 'center';
+        }
+        function setHeroFromGallery(index){
+            const gallery = storage.get('galleryImages', []);
+            if(gallery && gallery[index]) setHeroBackground(gallery[index].url);
+        }
+
+        /* ---------- Identity load on page load ---------- */
+        (function loadIdentity(){
+            const identity = storage.get('siteIdentity', {});
+            if(identity.logo) document.getElementById('logoImg').src = identity.logo;
+            if(identity.title) document.getElementById('collegeTitle').textContent = identity.title;
+            if(identity.tag) document.getElementById('collegeTag').textContent = identity.tag;
+        })();
+
+        /* ---------- Small helpers ---------- */
+        function renderFacultyPreview(){ console.log('Faculty profiles:', storage.get('faculty')); }
+        renderFacultyPreview();
+        renderGeneratedList();
+        renderGallery();
+        renderCourses(); renderNewsAndNotices();
+
+        /* ---------- UI tiny handlers ---------- */
+        document.getElementById('applyNowBtn').addEventListener('click', ()=> alert('Redirecting to admission portal (simulated).'));
+        document.getElementById('learnMoreBtn').addEventListener('click', ()=> document.querySelector('.about').scrollIntoView({behavior:'smooth'}));
+        document.querySelectorAll('.location-btn').forEach(b => b.addEventListener('click', ()=> alert(b.textContent.trim() + ' functionality will be implemented on server.')));
+    </script>
+</body>
+</html>
